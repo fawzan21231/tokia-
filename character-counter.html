@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Character Counter - MultiTools</title>
+	<meta name="description" content="Count characters with and without spaces, and bytes." />
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<div id="header-include"></div>
+	<main class="container-narrow pt-24">
+		<nav aria-label="breadcrumb" class="mb-12">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="index.html">Home</a></li>
+				<li class="breadcrumb-item active" aria-current="page">Character Counter</li>
+			</ol>
+		</nav>
+		<h1 class="mb-2">Character Counter</h1>
+		<p class="muted">Counts update as you type.</p>
+		<div class="row g-3 mt-12">
+			<div class="col-lg-8">
+				<div class="content-card">
+					<textarea id="input" class="form-control" rows="10" placeholder="Start typing..."></textarea>
+					<div class="row g-3 mt-12">
+						<div class="col-6 col-md-3"><div class="tool-card"><div class="tool-title" id="charsAll">0</div><div class="tool-category">Characters (all)</div></div></div>
+						<div class="col-6 col-md-3"><div class="tool-card"><div class="tool-title" id="charsNoSpace">0</div><div class="tool-category">Characters (no spaces)</div></div></div>
+						<div class="col-6 col-md-3"><div class="tool-card"><div class="tool-title" id="bytes">0</div><div class="tool-category">UTF-8 Bytes</div></div></div>
+						<div class="col-6 col-md-3"><div class="tool-card"><div class="tool-title" id="lines">0</div><div class="tool-category">Lines</div></div></div>
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-4">
+				<div class="ad-slot mb-12">Ad space (Sidebar)</div>
+				<div class="content-card"><h5>Note</h5><p class="muted">Bytes are estimated via UTF-8 encoding.</p></div>
+			</div>
+		</div>
+	</main>
+	<div id="footer-include"></div>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="main.js"></script>
+	<script>
+		const $i=document.getElementById('input');
+		const $a=document.getElementById('charsAll');
+		const $n=document.getElementById('charsNoSpace');
+		const $b=document.getElementById('bytes');
+		const $l=document.getElementById('lines');
+		function bytesLen(str){
+			return new TextEncoder().encode(str).length;
+		}
+		function update(){
+			const v=$i.value||'';
+			$a.textContent=v.length;
+			$n.textContent=v.replace(/\s/g,'').length;
+			$b.textContent=bytesLen(v);
+			$l.textContent=v.split(/\r?\n/).length;
+		}
+		$i.addEventListener('input',update);update();
+	</script>
+</body>
+</html>
+
